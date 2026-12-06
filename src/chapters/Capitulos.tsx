@@ -57,7 +57,7 @@ const etapas = [
   ['Execução', 'Produzir, implementar, anunciar, ativar e treinar.'],
   ['Análise e otimização', 'Acompanhar resultados, aprender e aperfeiçoar as ações.'],
 ];
-const pontos = ['Ambiente comercial', 'Atendimento', 'Campanhas presenciais', 'Experiência de marca', 'Produção audiovisual', 'Ações promocionais'];
+const pontos = ['Ambiente comercial', 'Atendimento', 'Campanhas presenciais', 'Experiência de marca', 'Produção de conteúdo para marcas', 'Ações promocionais'];
 
 const quadro = (i: number) => asset(`${filme.pasta}/${filme.prefixo}${String(i).padStart(filme.digitos, '0')}.${filme.extensao}`);
 
