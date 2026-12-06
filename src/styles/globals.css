@@ -96,7 +96,7 @@ a { color: inherit; }
 @keyframes flutua { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
 @keyframes pulsa { 0%, 100% { transform: scale(1) rotate(0deg); } 40% { transform: scale(1.07) rotate(-3deg); } }
 @keyframes gira { to { transform: rotate(360deg); } }
-.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.22em 0 0.08em; margin: -0.22em 0 -0.08em; }
 .palavra > span { display: inline-block; will-change: transform; }
 .palco__grao { position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(rgba(0, 0, 0, 0.6) 0.6px, transparent 0.7px); background-size: 3px 3px; mix-blend-mode: multiply; }
 
@@ -284,7 +284,7 @@ a { color: inherit; }
   .servico__itens { font-size: 0.84rem; gap: 4px; }
   .cap--notebook .bloco--abertura { top: 12vh; bottom: auto; }
   .bloco--metodo { top: 11vh; left: var(--pad); right: var(--pad); max-width: none; }
-  .construcao { bottom: 5vh; height: 60vh; }
+  .construcao { bottom: 13vh; height: 60vh; }
   .construcao__fio { display: none; }
   .etapas { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; align-content: end; }
   .etapa { position: static; width: auto; gap: 2px; }

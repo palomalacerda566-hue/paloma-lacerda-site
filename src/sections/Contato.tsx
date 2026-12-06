@@ -113,8 +113,8 @@ export default function Contato() {
             Vamos tirar sua próxima <em>grande ideia</em> do papel?
           </h2>
           <p className="corpo">
-            Conte um pouco sobre seu negócio e o que você deseja desenvolver. Vamos encontrar o melhor caminho estratégico
-            para sua marca.
+            Conte um pouco sobre seu negócio e o que você deseja desenvolver. Vamos pensar juntos no caminho estratégico
+            para a sua marca.
           </p>
           {wpp && (
             <a className="link-ouro" href={wpp} target="_blank" rel="noopener noreferrer">

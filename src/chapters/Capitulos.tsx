@@ -54,8 +54,8 @@ const etapas = [
   ['Inteligência estratégica', 'Analisar comportamento, posicionamento, oportunidades e jornada do consumidor.'],
   ['Planejamento', 'Definir caminhos, prioridades, canais e ações.'],
   ['Criação', 'Transformar estratégia em ideias, conceitos, campanhas e conteúdos.'],
-  ['Execução', 'Produzir, implementar, anunciar, ativar e treinar.'],
-  ['Análise e otimização', 'Acompanhar resultados, aprender e aperfeiçoar as ações.'],
+  ['Execução', 'Transformar o planejamento em ações, conteúdos, campanhas e experiências.'],
+  ['Análise e otimização', 'Acompanhar as ações, analisar os indicadores e aperfeiçoar continuamente.'],
 ];
 const pontos = ['Ambiente comercial', 'Atendimento', 'Campanhas presenciais', 'Experiência de marca', 'Produção de conteúdo para marcas', 'Ações promocionais'];
 
@@ -119,8 +119,8 @@ export function CapComportamento() {
             Antes da compra, existe um <em>comportamento.</em>
           </h2>
           <p className="corpo corpo--claro">
-            Entender como as pessoas percebem, sentem, lembram e decidem permite desenvolver estratégias de marketing
-            mais relevantes.
+            O neuromarketing é conhecimento aplicado: entender como as pessoas percebem, sentem, lembram e decidem
+            orienta estratégias de marketing mais conscientes e relevantes.
           </p>
         </div>
         <div className="mapa-rede">

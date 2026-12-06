@@ -8,7 +8,7 @@ export const site = {
   frase: 'Ideias extraordinárias merecem estratégias à altura.',
   url: 'https://palomalacerda.com.br', // PREENCHER: domínio definitivo
   descricao:
-    'Estratégia, criatividade e marketing para marcas que querem se posicionar melhor, atrair clientes e desenvolver novas oportunidades.',
+    'Marketing estratégico com base em neuromarketing: conteúdo, landing pages, tráfego pago e marketing presencial para marcas que querem ser percebidas, lembradas e escolhidas.',
 
   /** WhatsApp só com dígitos, com DDI e DDD. Ex.: 5511999999999 */
   whatsapp: '', // PREENCHER
