@@ -136,7 +136,7 @@ a { color: inherit; }
 
 /* ---------- 03 · Comportamento ---------- */
 .cap--comportamento .bloco { left: var(--pad); top: 50%; transform: translateY(-50%); max-width: min(36vw, 520px); }
-.mapa-rede { position: absolute; left: 42vw; right: 3vw; top: 12vh; bottom: 10vh; }
+.mapa-rede { position: absolute; left: 42vw; right: 3vw; top: 18vh; bottom: 9vh; }
 .rede { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rede path { fill: none; stroke: var(--dourado); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: 0.8; filter: drop-shadow(0 0 6px rgba(234, 160, 96, 0.8)); }
 .conceitos { list-style: none; margin: 0; padding: 0; }
@@ -276,7 +276,9 @@ a { color: inherit; }
   .bloco--esq, .cap--comportamento .bloco, .cap--notebook .bloco--abertura { left: var(--pad); right: var(--pad); max-width: none; top: auto; bottom: 7vh; transform: none; }
   .cap--estatua .bloco--esq { bottom: 6vh; }
   .cap--comportamento .bloco { top: 11vh; bottom: auto; }
-  .mapa-rede { left: 6vw; right: 6vw; top: 46vh; bottom: 6vh; }
+  .mapa-rede { left: 8vw; right: 8vw; top: 55vh; bottom: 7vh; }
+  .cap--comportamento .corpo--claro { font-size: 0.92rem; line-height: 1.6; }
+  .cap--comportamento .bloco--topo .titulo { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
   .conceito__palavra { font-size: 1.15rem; }
   .palco__laptop { top: 38vh; height: 62vh; }
   .servicos { left: var(--pad); right: var(--pad); width: auto; top: 11vh; transform: none; }
@@ -353,3 +355,6 @@ html.movimento-reduzido .final__frase { background: none; position: static; padd
 .flash { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0; visibility: hidden; background: radial-gradient(circle at 50% 24%, #ffffff 0%, #ffffff 22%, rgba(255, 250, 242, 0.96) 55%, rgba(255, 244, 232, 0.88) 100%); }
 @media (max-width: 760px) { .palco__celular { width: 36vh; height: 36vh; } }
 html.movimento-reduzido .flash, html.sem-3d .palco__celular { display: none; }
+
+/* os rótulos da rede ficam por cima das linhas, sem que as linhas cortem as letras */
+.conceito__num, .conceito__palavra { position: relative; padding: 0 6px; border-radius: 6px; background: var(--palco); }

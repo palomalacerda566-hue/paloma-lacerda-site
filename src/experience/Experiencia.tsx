@@ -300,6 +300,11 @@ export default function Experiencia() {
       /* ===== 03 · COMPORTAMENTO (a queda atravessa a rede) ===== */
       tl.to('.palco__brilhos', { autoAlpha: 1, duration: dur('comportamento', 0, 0.12) }, em('comportamento', 0));
       tl.to('.palco__oculos', { rotation: 200, rotationX: 25, scale: 0.9, duration: dur('comportamento', 0, 0.9), ease: 'none' }, em('comportamento', 0));
+      // no celular a rede ocupa a tela toda: os óculos saem de cena e voltam para cair no notebook
+      if (mob) {
+        tl.to('.palco__oculos', { autoAlpha: 0, duration: dur('comportamento', 0, 0.05) }, em('comportamento', 0));
+        tl.to('.palco__oculos', { autoAlpha: 1, duration: dur('comportamento', 0.9, 0.95) }, em('comportamento', 0.9));
+      }
       tl.fromTo('[data-el="c3-texto"]', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: em('comportamento', 0.04) - em('estatua', 0.915), ease: 'power2.out' }, em('estatua', 0.915));
       const linha = document.querySelector<SVGPathElement>('[data-el="c3-linha"]');
       if (linha) {
