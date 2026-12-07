@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { asset } from '@/config/site';
 import { filme } from '@/config/midia';
 import { servicos } from '@/chapters/Capitulos';
@@ -25,6 +26,8 @@ export default function Animacoes() {
       return () => raiz.classList.remove('movimento-reduzido');
     }
     raiz.classList.add('anima');
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const leve = window.matchMedia('(max-width: 899px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
     const temWebgl = (() => {
@@ -80,39 +83,58 @@ export default function Animacoes() {
       abertura.play().catch(() => {});
     }
 
-    /* ---------- 02 · a estátua tira os óculos e eles caem ---------- */
+    /* ---------- 01b · a abertura recua um pouco enquanto a página sobe ---------- */
+    gsap.to('.entrada__midia', {
+      scale: 0.9,
+      y: -30,
+      ease: 'none',
+      scrollTrigger: { trigger: '.sec--entrada', start: 'top top', end: 'bottom top', scrub: 0.5 },
+    });
+
+    /* ---------- 02 · a estátua tira os óculos conforme a página rola (sem prender a tela) ---------- */
     const cenaEstatua = document.querySelector('[data-cena="estatua"]');
     const quadros = gsap.utils.toArray<HTMLImageElement>('.estatua__quadro');
     const oculos = document.querySelector<HTMLImageElement>('.estatua__oculos');
     gsap.set(quadros, { autoAlpha: 0 });
     gsap.set(quadros[0], { autoAlpha: 1 });
-    gsap.set(oculos, { autoAlpha: 0, xPercent: -50, yPercent: -50 });
-    aoAparecer(cenaEstatua, () => {
-      const tl = gsap.timeline({ delay: 0.1 });
-      // os quatro primeiros quadros: a estátua puxa os óculos para baixo
-      for (let i = 1; i <= 3; i++) {
-        tl.to(quadros[i], { autoAlpha: 1, duration: 0.2, ease: 'none' }, i * 0.24);
-        tl.set(quadros[i - 1], { autoAlpha: 0 }, i * 0.24 + 0.2);
-      }
-      // solta os óculos: a partir daqui eles são um objeto separado
-      tl.set(quadros[4], { autoAlpha: 1 }, '+=0.1');
-      tl.set(quadros[3], { autoAlpha: 0 }, '<');
-      tl.set(oculos, { autoAlpha: 1 }, '<');
-      tl.fromTo(oculos, { top: '62%', left: '47%', rotation: 0 }, { top: '104%', left: '58%', rotation: -14, duration: 0.9, ease: 'bounce.out' }, '<');
-      tl.to(quadros[5], { autoAlpha: 1, duration: 0.25 }, '<0.35');
+    gsap.set(oculos, { autoAlpha: 0, xPercent: -50, yPercent: -50, top: '62%', left: '47%' });
+    const tlEstatua = gsap.timeline({
+      scrollTrigger: { trigger: cenaEstatua, start: 'top 85%', end: 'bottom 35%', scrub: 0.6 },
+      defaults: { ease: 'none' },
     });
+    for (let i = 1; i <= 3; i++) {
+      tlEstatua.to(quadros[i], { autoAlpha: 1, duration: 0.5 }, i);
+      tlEstatua.set(quadros[i - 1], { autoAlpha: 0 }, i + 0.5);
+    }
+    tlEstatua.set(quadros[4], { autoAlpha: 1 }, 4);
+    tlEstatua.set(quadros[3], { autoAlpha: 0 }, 4);
+    tlEstatua.set(oculos, { autoAlpha: 1 }, 4);
+    tlEstatua.to(oculos, { top: '97%', left: '60%', rotation: -200, duration: 2.6, ease: 'power1.in' }, 4);
+    tlEstatua.to(quadros[5], { autoAlpha: 1, duration: 0.6 }, 4.8);
 
-    /* ---------- 03 · a rede do comportamento se desenha ---------- */
+    /* ---------- 03 · a rede se desenha com a rolagem; os óculos giram no centro ---------- */
     const cenaRede = document.querySelector('[data-cena="rede"]');
     const linhaRede = document.querySelector<SVGPathElement>('.rede path');
     const conceitos = gsap.utils.toArray<HTMLElement>('.conceito');
     gsap.set(linhaRede, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set(conceitos, { autoAlpha: 0, scale: 0.7 });
-    aoAparecer(cenaRede, () => {
-      const tl = gsap.timeline({ delay: 0.05 });
-      tl.to(linhaRede, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' });
-      tl.to(conceitos, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(2)' }, 0.2);
-    }, 0.12);
+    const tlRede = gsap.timeline({
+      scrollTrigger: { trigger: '.mapa-rede', start: 'top 90%', end: 'center 45%', scrub: 0.6 },
+    });
+    tlRede.to(linhaRede, { strokeDashoffset: 0, duration: 2, ease: 'none' }, 0);
+    conceitos.forEach((c, i) => tlRede.to(c, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 0.25 + i * 0.3));
+    gsap.fromTo(
+      '.mapa-rede__oculos',
+      { autoAlpha: 0, y: -40, rotation: -200, scale: 0.5 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        rotation: 160,
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '.mapa-rede', start: 'top 70%', end: 'center 40%', scrub: 0.6 },
+      },
+    );
 
     /* ---------- 04 · o notebook abre e passa pelos serviços ---------- */
     const cenaNotebook = document.querySelector('[data-cena="notebook"]');
@@ -137,9 +159,10 @@ export default function Animacoes() {
               laptop.setConteudo({ tipo: 'marca' });
               laptop.setVisivel(true);
               const l = laptop;
-              gsap.timeline()
-                .to(l.estado, { abertura: 1, giro: -0.25, duration: 1.2, ease: 'power3.out' })
-                .to(l.estado, { brilho: 1, duration: 0.6 }, '-=0.6');
+              gsap.timeline({ scrollTrigger: { trigger: '.notebook', start: 'top 85%', end: 'center 50%', scrub: 0.6 } })
+                .to(l.estado, { abertura: 1, giro: -0.25, duration: 1, ease: 'none' })
+                .to(l.estado, { brilho: 1, duration: 0.4 }, 0.6);
+              ScrollTrigger.refresh();
               let atual = -1;
               const proximo = () => {
                 atual = (atual + 1) % servicos.length;
@@ -190,6 +213,10 @@ export default function Animacoes() {
     const flash = document.querySelector<HTMLElement>('.flash');
     const objetos = gsap.utils.toArray<HTMLElement>('.foto__obj');
     gsap.set(objetos, { autoAlpha: 0, y: 30, scale: 0.8 });
+    // os objetos do contato flutuam em velocidades diferentes enquanto a página rola
+    gsap.to('.foto__obj--megafone', { y: -50, ease: 'none', scrollTrigger: { trigger: '.foto', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+    gsap.to('.foto__obj--boca', { y: -90, ease: 'none', scrollTrigger: { trigger: '.foto', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+    gsap.to('.foto__obj--coroa', { y: -30, ease: 'none', scrollTrigger: { trigger: '.foto', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     let celular: Celular3D | null = null;
     aoAparecer(document.querySelector('.foto'), () => {
       gsap.to(objetos, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.8)' });
@@ -250,6 +277,7 @@ export default function Animacoes() {
       laptop?.destruir();
       celular?.destruir();
       raiz.classList.remove('anima');
+      ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
 

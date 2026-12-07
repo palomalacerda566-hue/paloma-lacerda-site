@@ -67,7 +67,7 @@ html.anima .revela.visivel { opacity: 1; transform: none; }
 /* ---------- 01 · Abertura ---------- */
 .sec--entrada { min-height: var(--vh); padding: 96px var(--pad) 5vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 4vh, 40px); background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(234, 160, 96, 0.1), transparent 70%), var(--noite); }
 /* a imagem da identidade aparece inteira; o texto fica embaixo, sem nada por cima */
-.entrada__midia { width: min(100%, calc((var(--vh) - 330px) * 16 / 9), 1240px); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45); background: #000; }
+.entrada__midia { will-change: transform; width: min(100%, calc((var(--vh) - 330px) * 16 / 9), 1240px); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45); background: #000; }
 .entrada__video { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .entrada__texto { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .entrada__frase { max-width: 860px; font-size: clamp(1.7rem, 3vw, 2.8rem); color: var(--offwhite); }
@@ -87,6 +87,9 @@ html:not(.anima) .estatua__quadro:not([data-quadro='0']), html:not(.anima) .esta
 /* ---------- 03 · Comportamento ---------- */
 .sec--comportamento { background: radial-gradient(ellipse 60% 60% at 72% 50%, rgba(234, 160, 96, 0.12), transparent 70%), var(--noite); }
 .mapa-rede { position: relative; width: min(100%, 560px); aspect-ratio: 1; justify-self: center; margin-bottom: 60px; }
+.mapa-rede__oculos { position: absolute; left: 50%; top: 50%; width: 34%; max-width: none; height: auto; margin: -7% 0 0 -17%; z-index: 0; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45)); }
+html:not(.anima) .mapa-rede__oculos { display: none; }
+.conceitos { position: absolute !important; inset: 0; z-index: 1; }
 .rede { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rede path { fill: none; stroke: var(--dourado); stroke-width: 1.3; vector-effect: non-scaling-stroke; opacity: 0.8; filter: drop-shadow(0 0 6px rgba(234, 160, 96, 0.7)); }
 .conceitos { list-style: none; margin: 0; padding: 0; }
