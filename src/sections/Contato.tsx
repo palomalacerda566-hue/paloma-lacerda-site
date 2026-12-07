@@ -106,9 +106,15 @@ export default function Contato() {
   }
 
   return (
-    <section id="contato" className="cap cap--contato" data-cap="contato" aria-labelledby="titulo-contato">
+    <section id="contato" className="sec sec--contato" data-cena="contato" aria-labelledby="titulo-contato">
       <div className="container contato__grade">
         <div className="contato__texto">
+          <div className="foto" aria-hidden="true">
+            <img className="foto__obj foto__obj--megafone" src={asset('/images/elementos/megafone.webp')} alt="" loading="lazy" />
+            <canvas className="foto__celular" />
+            <img className="foto__obj foto__obj--coroa" src={asset('/images/elementos/coroa.webp')} alt="" loading="lazy" />
+            <img className="foto__obj foto__obj--boca" src={asset('/images/elementos/boca-cursor.webp')} alt="" loading="lazy" />
+          </div>
           <h2 id="titulo-contato" className="serif titulo">
             Vamos tirar sua próxima <em>grande ideia</em> do papel?
           </h2>

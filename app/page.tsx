@@ -1,22 +1,21 @@
 import Header from '@/components/Header';
 import WhatsAppFlutuante from '@/components/WhatsAppFlutuante';
-import Experiencia from '@/experience/Experiencia';
+import Animacoes from '@/experience/Animacoes';
 import { CapComportamento, CapEntrada, CapEstatua, CapEstrategia, CapFinal, CapNotebook } from '@/chapters/Capitulos';
 import Portfolio from '@/chapters/Portfolio';
 import Contato from '@/sections/Contato';
 import Rodape from '@/sections/Rodape';
 
 /**
- * Uma única história: o <Experiencia/> é o palco fixo; os capítulos abaixo
- * são o "roteiro" que a rolagem percorre. Cada capítulo fica preso na tela
- * (sticky) enquanto o palco se transforma.
+ * Rolagem normal, como qualquer site: cada parte se anima sozinha quando aparece
+ * (a estátua tira os óculos, a rede se desenha, o notebook abre, o celular dispara o flash).
  */
 export default function Home() {
   return (
     <>
-      <Experiencia />
+      <Animacoes />
       <Header />
-      <main id="conteudo" className="roteiro">
+      <main id="conteudo">
         <CapEntrada />
         <CapEstatua />
         <CapComportamento />
