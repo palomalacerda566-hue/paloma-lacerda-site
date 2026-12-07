@@ -295,3 +295,9 @@ html.movimento-reduzido .sec__grade--solucoes { grid-template-columns: 1fr; }
 .form__aviso { margin: 0; font-size: 0.78rem; line-height: 1.55; color: #4a5a6e; }
 .privacidade ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .privacidade__data { font-size: 0.85rem; color: #4a5a6e; margin-top: -8px; }
+
+/* os óculos que caem pelas páginas: passam por cima dos fundos e por baixo de todo texto */
+.viajante { position: fixed; left: 0; top: 0; z-index: 1; width: 120px; max-width: none; height: auto; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform; filter: drop-shadow(0 16px 20px rgba(20, 5, 15, 0.35)); }
+html:not(.anima) .viajante { display: none; }
+.sec__texto, .entrada__texto, .servicos, .servicos-dica, .etapas, .alem, .projetos, .contato__grade, .final, .conceitos { position: relative; z-index: 2; }
+.conceitos { position: absolute !important; }

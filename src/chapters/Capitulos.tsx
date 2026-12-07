@@ -109,7 +109,6 @@ export function CapEstatua() {
               decoding="async"
             />
           ))}
-          <img className="estatua__oculos" src={asset('/quadros/estatua/oculos.webp')} alt="" loading="lazy" />
         </div>
         <div className="sec__texto">
           <p className="kick revela">O universo Paloma Lacerda</p>
@@ -153,7 +152,6 @@ export function CapComportamento() {
               </li>
             ))}
           </ol>
-          <img className="mapa-rede__oculos" src={asset('/quadros/estatua/oculos.webp')} alt="" aria-hidden="true" loading="lazy" />
         </div>
       </div>
     </section>

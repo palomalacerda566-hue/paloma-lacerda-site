@@ -94,12 +94,11 @@ export default function Animacoes() {
     /* ---------- 02 · a estátua tira os óculos conforme a página rola (sem prender a tela) ---------- */
     const cenaEstatua = document.querySelector('[data-cena="estatua"]');
     const quadros = gsap.utils.toArray<HTMLImageElement>('.estatua__quadro');
-    const oculos = document.querySelector<HTMLImageElement>('.estatua__oculos');
     gsap.set(quadros, { autoAlpha: 0 });
     gsap.set(quadros[0], { autoAlpha: 1 });
-    gsap.set(oculos, { autoAlpha: 0, xPercent: -50, yPercent: -50, top: '62%', left: '47%' });
+    // a estátua puxa os óculos até soltá-los (o instante em que ela fica no meio da tela)
     const tlEstatua = gsap.timeline({
-      scrollTrigger: { trigger: cenaEstatua, start: 'top 85%', end: 'bottom 35%', scrub: 0.6 },
+      scrollTrigger: { trigger: '.estatua', start: 'top 80%', end: 'center 50%', scrub: 0.5 },
       defaults: { ease: 'none' },
     });
     for (let i = 1; i <= 3; i++) {
@@ -108,9 +107,7 @@ export default function Animacoes() {
     }
     tlEstatua.set(quadros[4], { autoAlpha: 1 }, 4);
     tlEstatua.set(quadros[3], { autoAlpha: 0 }, 4);
-    tlEstatua.set(oculos, { autoAlpha: 1 }, 4);
-    tlEstatua.to(oculos, { top: '97%', left: '60%', rotation: -200, duration: 2.6, ease: 'power1.in' }, 4);
-    tlEstatua.to(quadros[5], { autoAlpha: 1, duration: 0.6 }, 4.8);
+    tlEstatua.to(quadros[5], { autoAlpha: 1, duration: 0.5 }, 4.3);
 
     /* ---------- 03 · a rede se desenha com a rolagem; os óculos giram no centro ---------- */
     const cenaRede = document.querySelector('[data-cena="rede"]');
@@ -123,18 +120,89 @@ export default function Animacoes() {
     });
     tlRede.to(linhaRede, { strokeDashoffset: 0, duration: 2, ease: 'none' }, 0);
     conceitos.forEach((c, i) => tlRede.to(c, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 0.25 + i * 0.3));
-    gsap.fromTo(
-      '.mapa-rede__oculos',
-      { autoAlpha: 0, y: -40, rotation: -200, scale: 0.5 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        rotation: 160,
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: '.mapa-rede', start: 'top 70%', end: 'center 40%', scrub: 0.6 },
-      },
-    );
+    /* ---------- os óculos caem pelas páginas: da estátua, passando pela rede, até o notebook ----------
+       Ficam presos à tela enquanto a página passa por trás: a sensação é de que caem atravessando as seções.
+       Passam por trás dos textos (camada de baixo), nunca por cima das letras. */
+    const viajante = document.querySelector<HTMLImageElement>('.viajante');
+    const mob = window.matchMedia('(max-width: 899px)').matches;
+    type Ponto = { s: number; x: number; y: number; w: number };
+    let rota: Ponto[] = [];
+    const doc = (el: Element | null, fx: number, fy: number, fw: number) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width * fx, y: r.top + window.scrollY + r.height * fy, w: r.width * fw, h: r.height };
+    };
+    const montarRota = () => {
+      const vh = window.innerHeight;
+      const a = doc(document.querySelector('.estatua'), 0.47, 0.62, 0.58);
+      const b = doc(document.querySelector('.mapa-rede'), 0.5, 0.5, 0.34);
+      const c = doc(document.querySelector('.notebook'), 0.5, 0.64, mob ? 0.26 : 0.22);
+      if (!a || !b || !c) return;
+      const est = document.querySelector('.estatua')!.getBoundingClientRect();
+      const nb = document.querySelector('.notebook')!.getBoundingClientRect();
+      // cada parada acontece quando o objeto dela está no meio da tela
+      const sA = est.top + window.scrollY + est.height / 2 - vh / 2;
+      const sB = b.y - vh / 2;
+      const sC = nb.top + window.scrollY + nb.height / 2 - vh / 2;
+      rota = [
+        { s: sA, x: a.x, y: a.y, w: a.w },
+        { s: sB, x: b.x, y: b.y, w: b.w },
+        { s: sC, x: c.x, y: c.y, w: c.w },
+      ];
+    };
+    const mover = () => {
+      if (!viajante || rota.length < 3) return;
+      const s = window.scrollY;
+      const [A, B, C] = rota;
+      let x: number, y: number, w: number, giro: number, alfa = 1;
+      const vw = window.innerWidth;
+      // no celular é uma coluna só: entre uma parada e outra os óculos saem pela lateral
+      // (na altura em que estão, sem cruzar os textos) e voltam pela outra beirada
+      const pelaLateral = (P: Ponto, Q: Ponto, t: number, lado: number) => {
+        const sai = gsap.utils.clamp(0, 1, t / 0.12);
+        const volta = gsap.utils.clamp(0, 1, (1 - t) / 0.12);
+        const fora = lado > 0 ? vw + P.w : -P.w;
+        if (t < 0.5) return { x: P.x + (fora - P.x) * gsap.parseEase('power2.in')(sai), y: P.y + (s - P.s), w: P.w };
+        const foraQ = lado > 0 ? -Q.w : vw + Q.w;
+        return { x: Q.x + (foraQ - Q.x) * gsap.parseEase('power2.in')(volta), y: Q.y - (Q.s - s), w: Q.w };
+      };
+      if (mob && s > A.s && s < C.s) {
+        const [P, Q, lado] = s <= B.s ? [A, B, 1] : [B, C, -1];
+        const t = (s - P.s) / (Q.s - P.s);
+        const p = pelaLateral(P, Q, t, lado as number);
+        gsap.set(viajante, { x: p.x - p.w / 2, y: p.y - s - (p.w * 170) / 421 / 2, width: p.w, rotation: (s <= B.s ? t : 1 + t) * 540 % 360, autoAlpha: 1 });
+        return;
+      }
+      if (s <= A.s) {
+        alfa = 0;
+        ({ x, y, w } = A);
+        giro = 0;
+      } else if (s <= B.s) {
+        const t = (s - A.s) / (B.s - A.s);
+        // no computador muda de coluna rápido, no vão entre as seções, para não cruzar textos
+        const tx = mob ? t : gsap.utils.clamp(0, 1, (t - 0.45) / 0.2);
+        x = A.x + (B.x - A.x) * gsap.parseEase('sine.inOut')(tx);
+        y = A.y + (B.y - A.y) * t + Math.sin(t * Math.PI) * 40;
+        w = A.w + (B.w - A.w) * t;
+        giro = t * 540;
+      } else if (s <= C.s) {
+        const t = (s - B.s) / (C.s - B.s);
+        x = B.x + (C.x - B.x) * gsap.parseEase('sine.inOut')(t);
+        y = B.y + (C.y - B.y) * t + Math.sin(t * Math.PI) * 30;
+        w = B.w + (C.w - B.w) * t;
+        giro = 540 + t * 540 - (t > 0.85 ? 0 : 0);
+      } else {
+        ({ x, y, w } = C);
+        giro = 1080;
+      }
+      gsap.set(viajante, { x: x - w / 2, y: y - s - (w * 170) / 421 / 2, width: w, rotation: giro % 360, autoAlpha: alfa });
+    };
+    if (viajante) {
+      montarRota();
+      ScrollTrigger.create({ start: 0, end: 'max', onUpdate: mover, onRefresh: () => (montarRota(), mover()) });
+      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+      mover();
+    }
 
     /* ---------- 04 · o notebook abre e passa pelos serviços ---------- */
     const cenaNotebook = document.querySelector('[data-cena="notebook"]');
@@ -281,5 +349,10 @@ export default function Animacoes() {
     };
   }, []);
 
-  return <div className="flash" aria-hidden="true" />;
+  return (
+    <>
+      <img className="viajante" src={asset('/quadros/estatua/oculos.webp')} alt="" aria-hidden="true" />
+      <div className="flash" aria-hidden="true" />
+    </>
+  );
 }
