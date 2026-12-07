@@ -120,13 +120,14 @@ export default function Animacoes() {
     });
     tlRede.to(linhaRede, { strokeDashoffset: 0, duration: 2, ease: 'none' }, 0);
     conceitos.forEach((c, i) => tlRede.to(c, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 0.25 + i * 0.3));
-    /* ---------- os óculos caem pelas páginas: da estátua, passando pela rede, até o notebook ----------
+    /* ---------- os óculos caem pelas páginas: da estátua até o centro da rede, onde ficam girando ----------
        Ficam presos à tela enquanto a página passa por trás: a sensação é de que caem atravessando as seções.
        Passam por trás dos textos (camada de baixo), nunca por cima das letras. */
     const viajante = document.querySelector<HTMLImageElement>('.viajante');
     const mob = window.matchMedia('(max-width: 899px)').matches;
     type Ponto = { s: number; x: number; y: number; w: number };
     let rota: Ponto[] = [];
+    let chegou = 0;
     const doc = (el: Element | null, fx: number, fy: number, fw: number) => {
       if (!el) return null;
       const r = el.getBoundingClientRect();
@@ -136,24 +137,20 @@ export default function Animacoes() {
       const vh = window.innerHeight;
       const a = doc(document.querySelector('.estatua'), 0.47, 0.62, 0.58);
       const b = doc(document.querySelector('.mapa-rede'), 0.5, 0.5, 0.34);
-      const c = doc(document.querySelector('.notebook'), 0.5, 0.64, mob ? 0.26 : 0.22);
-      if (!a || !b || !c) return;
+      if (!a || !b) return;
       const est = document.querySelector('.estatua')!.getBoundingClientRect();
-      const nb = document.querySelector('.notebook')!.getBoundingClientRect();
       // cada parada acontece quando o objeto dela está no meio da tela
       const sA = est.top + window.scrollY + est.height / 2 - vh / 2;
       const sB = b.y - vh / 2;
-      const sC = nb.top + window.scrollY + nb.height / 2 - vh / 2;
       rota = [
         { s: sA, x: a.x, y: a.y, w: a.w },
         { s: sB, x: b.x, y: b.y, w: b.w },
-        { s: sC, x: c.x, y: c.y, w: c.w },
       ];
     };
     const mover = () => {
-      if (!viajante || rota.length < 3) return;
+      if (!viajante || rota.length < 2) return;
       const s = window.scrollY;
-      const [A, B, C] = rota;
+      const [A, B] = rota;
       let x: number, y: number, w: number, giro: number, alfa = 1;
       const vw = window.innerWidth;
       // no celular é uma coluna só: entre uma parada e outra os óculos continuam caindo
@@ -168,18 +165,18 @@ export default function Animacoes() {
         if (t < 0.5) return { x: P.x + (beira.x - P.x) * ida, y: yP + (beira.y + Math.sin(t * 14) * 10 - yP) * ida, w: P.w + (beira.w - P.w) * ida };
         return { x: beira.x + (Q.x - beira.x) * volta, y: beira.y + Math.sin(t * 14) * 10 + (yQ - beira.y - Math.sin(t * 14) * 10) * volta, w: beira.w + (Q.w - beira.w) * volta };
       };
-      if (mob && s > A.s && s < C.s) {
-        const [P, Q, lado] = s <= B.s ? [A, B, 1] : [B, C, -1];
-        const t = (s - P.s) / (Q.s - P.s);
-        const p = pelaLateral(P, Q, t);
-        void lado;
-        gsap.set(viajante, { x: p.x - p.w / 2, y: p.y - s - (p.w * 170) / 421 / 2, width: p.w, rotation: (s <= B.s ? t : 1 + t) * 540 % 360, autoAlpha: 1 });
+      if (mob && s > A.s && s < B.s) {
+        const t = (s - A.s) / (B.s - A.s);
+        const p = pelaLateral(A, B, t);
+        chegou = 0;
+        gsap.set(viajante, { x: p.x - p.w / 2, y: p.y - s - (p.w * 170) / 421 / 2, width: p.w, rotation: (t * 540) % 360, autoAlpha: 1 });
         return;
       }
       if (s <= A.s) {
         alfa = 0;
         ({ x, y, w } = A);
         giro = 0;
+        chegou = 0;
       } else if (s <= B.s) {
         const t = (s - A.s) / (B.s - A.s);
         // no computador muda de coluna rápido, no vão entre as seções, para não cruzar textos
@@ -188,21 +185,21 @@ export default function Animacoes() {
         y = A.y + (B.y - A.y) * t + Math.sin(t * Math.PI) * 40;
         w = A.w + (B.w - A.w) * t;
         giro = t * 540;
-      } else if (s <= C.s) {
-        const t = (s - B.s) / (C.s - B.s);
-        x = B.x + (C.x - B.x) * gsap.parseEase('sine.inOut')(t);
-        y = B.y + (C.y - B.y) * t + Math.sin(t * Math.PI) * 30;
-        w = B.w + (C.w - B.w) * t;
-        giro = 540 + t * 540 - (t > 0.85 ? 0 : 0);
+        chegou = 0;
       } else {
-        ({ x, y, w } = C);
-        giro = 1080;
+        // chegou ao centro da rede: fica ali, girando sem parar, e sobe junto com a página
+        if (!chegou) chegou = performance.now();
+        ({ x, y, w } = B);
+        giro = 540 + ((performance.now() - chegou) / 1000) * 110;
       }
       gsap.set(viajante, { x: x - w / 2, y: y - s - (w * 170) / 421 / 2, width: w, rotation: giro % 360, autoAlpha: alfa });
     };
     if (viajante) {
       montarRota();
       ScrollTrigger.create({ start: 0, end: 'max', onUpdate: mover, onRefresh: () => (montarRota(), mover()) });
+      // o giro contínuo no centro da rede depende do tempo, não só da rolagem
+      gsap.ticker.add(mover);
+      limpar.push(() => gsap.ticker.remove(mover));
       window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
       mover();
     }
