@@ -38,7 +38,7 @@ export default function Animacoes() {
     if (!temWebgl) raiz.classList.add('sem-3d');
 
     /** Chama `fn` uma vez quando o elemento entra na tela (fração `limiar` visível). */
-    const aoAparecer = (el: Element | null, fn: () => void, limiar = 0.3) => {
+    const aoAparecer = (el: Element | null, fn: () => void, limiar = 0.15) => {
       if (!el) return;
       const io = new IntersectionObserver(
         (es) => {
@@ -69,7 +69,7 @@ export default function Animacoes() {
             ioTextos.unobserve(e.target);
           }
         }),
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' },
     );
     document.querySelectorAll('.revela').forEach((el) => ioTextos.observe(el));
     limpar.push(() => ioTextos.disconnect());
@@ -88,11 +88,11 @@ export default function Animacoes() {
     gsap.set(quadros[0], { autoAlpha: 1 });
     gsap.set(oculos, { autoAlpha: 0, xPercent: -50, yPercent: -50 });
     aoAparecer(cenaEstatua, () => {
-      const tl = gsap.timeline({ delay: 0.5 });
+      const tl = gsap.timeline({ delay: 0.1 });
       // os quatro primeiros quadros: a estátua puxa os óculos para baixo
       for (let i = 1; i <= 3; i++) {
-        tl.to(quadros[i], { autoAlpha: 1, duration: 0.28, ease: 'none' }, i * 0.32);
-        tl.set(quadros[i - 1], { autoAlpha: 0 }, i * 0.32 + 0.28);
+        tl.to(quadros[i], { autoAlpha: 1, duration: 0.2, ease: 'none' }, i * 0.24);
+        tl.set(quadros[i - 1], { autoAlpha: 0 }, i * 0.24 + 0.2);
       }
       // solta os óculos: a partir daqui eles são um objeto separado
       tl.set(quadros[4], { autoAlpha: 1 }, '+=0.1');
@@ -109,10 +109,10 @@ export default function Animacoes() {
     gsap.set(linhaRede, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set(conceitos, { autoAlpha: 0, scale: 0.7 });
     aoAparecer(cenaRede, () => {
-      const tl = gsap.timeline({ delay: 0.2 });
-      tl.to(linhaRede, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' });
-      tl.to(conceitos, { autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.14, ease: 'back.out(2)' }, 0.3);
-    }, 0.25);
+      const tl = gsap.timeline({ delay: 0.05 });
+      tl.to(linhaRede, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' });
+      tl.to(conceitos, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(2)' }, 0.2);
+    }, 0.12);
 
     /* ---------- 04 · o notebook abre e passa pelos serviços ---------- */
     const cenaNotebook = document.querySelector('[data-cena="notebook"]');
@@ -137,8 +137,8 @@ export default function Animacoes() {
               laptop.setConteudo({ tipo: 'marca' });
               laptop.setVisivel(true);
               const l = laptop;
-              gsap.timeline({ delay: 0.2 })
-                .to(l.estado, { abertura: 1, giro: -0.25, duration: 1.6, ease: 'power3.out' })
+              gsap.timeline()
+                .to(l.estado, { abertura: 1, giro: -0.25, duration: 1.2, ease: 'power3.out' })
                 .to(l.estado, { brilho: 1, duration: 0.6 }, '-=0.6');
               let atual = -1;
               const proximo = () => {
@@ -150,12 +150,27 @@ export default function Animacoes() {
               window.setTimeout(() => {
                 proximo();
                 giroServicos = window.setInterval(proximo, 3200);
-              }, 1900);
+              }, 1300);
+              // no celular, quando a pessoa desliza os cartões, o notebook mostra o mesmo serviço
+              const trilho = document.querySelector('.servicos');
+              trilho?.addEventListener(
+                'scroll',
+                () => {
+                  const t = trilho as HTMLElement;
+                  const i = Math.round(t.scrollLeft / Math.max(1, (cartoes[0]?.offsetWidth || 1) + 14));
+                  if (i !== atual && cartoes[i]) {
+                    window.clearInterval(giroServicos);
+                    atual = i - 1;
+                    proximo();
+                  }
+                },
+                { passive: true },
+              );
             });
           }
           laptop?.setVisivel(v);
         },
-        '120px',
+        '600px',
       );
     }
 
@@ -189,7 +204,7 @@ export default function Animacoes() {
         Object.assign(c.estado, { giro: Math.PI + 0.8, inclinacao: 0.12, rolagem: -0.08, flash: 0, tela: 0 });
         c.setVisivel(true);
         gsap.set(canvasCelular, { autoAlpha: 0, y: 40 });
-        gsap.timeline({ delay: 0.3 })
+        gsap.timeline({ delay: 0.1 })
           .to(canvasCelular, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' })
           .to(c.estado, { giro: Math.PI, inclinacao: 0.05, rolagem: 0, duration: 0.9, ease: 'power2.out' }, 0)
           // pré-flash e o disparo
@@ -202,7 +217,7 @@ export default function Animacoes() {
           // vira e mostra a foto que acabou de tirar
           .to(c.estado, { giro: 0.12, tela: 1, duration: 1.1, ease: 'power2.inOut' }, '-=0.3');
       });
-    }, 0.35);
+    }, 0.2);
     aoVer(cenaContato, (v) => celular?.setVisivel(v));
 
     /* ---------- 08 · o filme final toca uma vez ---------- */
@@ -214,9 +229,9 @@ export default function Animacoes() {
       aoVer(cenaFinal, (v) => v && seq.carregar([a, b]), '400px');
       aoAparecer(cenaFinal, () => {
         const p = { i: a };
-        gsap.to(p, { i: b, duration: 2.6, ease: 'power1.inOut', onUpdate: () => seq.desenhar(Math.round(p.i)) });
+        gsap.to(p, { i: b, duration: 2, ease: 'power1.inOut', onUpdate: () => seq.desenhar(Math.round(p.i)) });
         gsap.to(canvasFinal, { autoAlpha: 1, duration: 0.4 });
-      }, 0.4);
+      }, 0.2);
       const aoRedimensionar = () => seq.redimensionar();
       window.addEventListener('resize', aoRedimensionar);
       limpar.push(() => window.removeEventListener('resize', aoRedimensionar));

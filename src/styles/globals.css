@@ -16,7 +16,7 @@
   --f-texto-stack: var(--f-texto), 'Manrope', system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 80px);
   --vh: 100svh;
-  --sec: clamp(88px, 13vh, 150px);
+  --sec: clamp(60px, 9vh, 110px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,7 +61,7 @@ a { color: inherit; }
 .sec__texto--largo { max-width: 900px; }
 
 /* textos entram com um leve deslize (só quando o JavaScript está ativo) */
-html.anima .revela { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--atraso, 0s); }
+html.anima .revela { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--atraso, 0s); }
 html.anima .revela.visivel { opacity: 1; transform: none; }
 
 /* ---------- 01 · Abertura ---------- */
@@ -137,7 +137,9 @@ html.sem-3d .sec__grade--solucoes { grid-template-columns: 1fr; }
 
 /* ---------- 06 · Vídeos ---------- */
 .sec--portfolio { background: var(--noite); }
-.projetos { display: flex; flex-direction: column; gap: clamp(64px, 10vh, 110px); }
+.projetos { display: flex; flex-direction: column; gap: clamp(56px, 8vh, 90px); }
+@media (min-width: 900px) { .projetos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 1400px; } .projeto { align-items: stretch; } .projeto__titulo { font-size: clamp(1.5rem, 2vw, 2.1rem); } }
+.servicos-dica { display: none; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ouro-texto); }
 .projeto { display: flex; flex-direction: column; gap: 22px; align-items: center; }
 .projeto__tela { width: min(100%, 1080px); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(234, 160, 96, 0.25); }
 .projeto__tela video { width: 100%; height: 100%; object-fit: cover; }
@@ -253,9 +255,23 @@ html.anima .final__centro.visivel { transform: translate(-50%, -50%); }
   .mapa-rede { width: min(100%, 420px); }
   .conceito__palavra { font-size: 1.2rem; }
   .notebook { aspect-ratio: 4 / 3; max-height: none; }
-  .servicos { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
-  .servico { padding: 24px 22px; }
-  .etapas { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  /* serviços: um cartão por vez, deslizando para o lado (bem menos rolagem) */
+  .servicos { display: flex; align-items: flex-start; gap: 14px; margin: 28px calc(-1 * var(--pad)) 0; padding: 4px var(--pad) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .servicos::-webkit-scrollbar { display: none; }
+  .servico { flex: 0 0 86%; scroll-snap-align: start; padding: 22px 20px; }
+  .servicos-dica { display: flex; }
+  /* método: duas colunas compactas */
+  .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; margin-top: 32px; }
+  .etapa { padding-top: 14px; gap: 4px; }
+  .etapa__num { font-size: 1.9rem; }
+  .etapa__titulo { font-size: 1rem; }
+  .etapa__texto { font-size: 0.86rem; line-height: 1.5; }
+  .notebook { width: 86%; margin: -10px auto -20px; }
+  .estatua { width: min(62%, 260px); margin-bottom: 44px; }
+  .mapa-rede { width: min(92%, 360px); margin-bottom: 44px; }
+  .projetos { gap: 48px; }
+  .foto { height: 200px; }
+  .foto__celular { width: 200px; }
   .alem__pontos li { padding: 11px 18px; font-size: 0.95rem; }
   .projeto__info { flex-direction: column; align-items: flex-start; }
   .form { grid-template-columns: 1fr; }

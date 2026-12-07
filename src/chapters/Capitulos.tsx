@@ -192,6 +192,7 @@ export function CapNotebook() {
             </li>
           ))}
         </ol>
+        <p className="servicos-dica" aria-hidden="true">Deslize para ver os 4 serviços →</p>
       </div>
     </section>
   );
