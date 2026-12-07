@@ -156,20 +156,23 @@ export default function Animacoes() {
       const [A, B, C] = rota;
       let x: number, y: number, w: number, giro: number, alfa = 1;
       const vw = window.innerWidth;
-      // no celular é uma coluna só: entre uma parada e outra os óculos saem pela lateral
-      // (na altura em que estão, sem cruzar os textos) e voltam pela outra beirada
-      const pelaLateral = (P: Ponto, Q: Ponto, t: number, lado: number) => {
-        const sai = gsap.utils.clamp(0, 1, t / 0.12);
-        const volta = gsap.utils.clamp(0, 1, (1 - t) / 0.12);
-        const fora = lado > 0 ? vw + P.w : -P.w;
-        if (t < 0.5) return { x: P.x + (fora - P.x) * gsap.parseEase('power2.in')(sai), y: P.y + (s - P.s), w: P.w };
-        const foraQ = lado > 0 ? -Q.w : vw + Q.w;
-        return { x: Q.x + (foraQ - Q.x) * gsap.parseEase('power2.in')(volta), y: Q.y - (Q.s - s), w: Q.w };
+      // no celular é uma coluna só: entre uma parada e outra os óculos continuam caindo
+      // pela beirada direita, pequenos e girando, por baixo dos textos; depois voltam ao centro
+      const pelaLateral = (P: Ponto, Q: Ponto, t: number) => {
+        const vh = window.innerHeight;
+        const beira = { x: vw - 30, y: s + vh * 0.5, w: 52 };
+        const ida = gsap.parseEase('power2.inOut')(gsap.utils.clamp(0, 1, t / 0.18));
+        const volta = gsap.parseEase('power2.inOut')(gsap.utils.clamp(0, 1, (t - 0.82) / 0.18));
+        const yP = P.y + (s - P.s); // P parado na tela
+        const yQ = Q.y - (Q.s - s); // Q parado na tela
+        if (t < 0.5) return { x: P.x + (beira.x - P.x) * ida, y: yP + (beira.y + Math.sin(t * 14) * 10 - yP) * ida, w: P.w + (beira.w - P.w) * ida };
+        return { x: beira.x + (Q.x - beira.x) * volta, y: beira.y + Math.sin(t * 14) * 10 + (yQ - beira.y - Math.sin(t * 14) * 10) * volta, w: beira.w + (Q.w - beira.w) * volta };
       };
       if (mob && s > A.s && s < C.s) {
         const [P, Q, lado] = s <= B.s ? [A, B, 1] : [B, C, -1];
         const t = (s - P.s) / (Q.s - P.s);
-        const p = pelaLateral(P, Q, t, lado as number);
+        const p = pelaLateral(P, Q, t);
+        void lado;
         gsap.set(viajante, { x: p.x - p.w / 2, y: p.y - s - (p.w * 170) / 421 / 2, width: p.w, rotation: (s <= B.s ? t : 1 + t) * 540 % 360, autoAlpha: 1 });
         return;
       }
