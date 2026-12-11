@@ -127,6 +127,11 @@ export default function Contato() {
               Prefere o WhatsApp? Fale direto →
             </a>
           )}
+          {site.instagram && (
+            <a className="link-ouro" href={site.instagram} target="_blank" rel="noopener noreferrer">
+              Acompanhe no Instagram: @palomalacerda_m →
+            </a>
+          )}
         </div>
 
         <form className="form" onSubmit={enviar} aria-describedby="form-status form-aviso" autoComplete="on">

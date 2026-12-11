@@ -19,7 +19,7 @@ export const site = {
   /** Alternativa: chave do Web3Forms. Se preenchida, tem prioridade. */
   web3formsChave: '',
 
-  instagram: '', // PREENCHER: ex. https://instagram.com/usuario
+  instagram: 'https://www.instagram.com/palomalacerda_m/',
 
   /** Dados da política de privacidade (LGPD). */
   controlador: '', // PREENCHER: nome completo ou razão social
