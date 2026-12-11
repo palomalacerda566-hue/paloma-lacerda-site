@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${cormorant.variable} ${manrope.variable}`}>
       <head>
-        <link rel="preload" as="image" href={asset('/videos/abertura-poster-inicio.jpg')} />
+        <link rel="preload" as="image" href={asset('/images/og-identidade.jpg')} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>

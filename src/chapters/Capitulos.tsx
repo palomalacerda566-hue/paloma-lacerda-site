@@ -71,12 +71,19 @@ export function CapEntrada() {
           muted
           playsInline
           preload="auto"
-          poster={asset('/videos/abertura-poster-inicio.jpg')}
+          poster={asset('/images/og-identidade.jpg')}
           aria-hidden="true"
         >
           <source src={asset('/videos/abertura-paloma.webm')} type="video/webm" />
           <source src={asset('/videos/abertura-paloma.mp4')} type="video/mp4" />
         </video>
+        {/* a identidade oficial inteira: aparece quando o vídeo termina (ou se o celular não tocar o vídeo) */}
+        <img
+          className="entrada__imagem"
+          src={asset('/images/og-identidade.jpg')}
+          alt="Paloma Lacerda — Estratégia, Criatividade e Negócios"
+          fetchPriority="high"
+        />
       </div>
       <div className="entrada__texto">
         <h1 id="titulo-principal" className="entrada__frase serif revela">

@@ -79,8 +79,12 @@ export default function Animacoes() {
 
     /* ---------- 01 · abertura: o vídeo da identidade toca uma vez e para no quadro final ---------- */
     const abertura = document.querySelector<HTMLVideoElement>('[data-el="video-abertura"]');
+    const imagemAbertura = document.querySelector<HTMLImageElement>('.entrada__imagem');
+    const mostrarIdentidade = () => gsap.to(imagemAbertura, { autoAlpha: 1, duration: 0.8, ease: 'power2.out' });
     if (abertura) {
-      abertura.play().catch(() => {});
+      gsap.set(imagemAbertura, { autoAlpha: 0 });
+      abertura.addEventListener('ended', mostrarIdentidade, { once: true });
+      abertura.play().catch(() => gsap.set(imagemAbertura, { autoAlpha: 1 }));
     }
 
     /* ---------- 01b · a abertura recua um pouco enquanto a página sobe ---------- */
