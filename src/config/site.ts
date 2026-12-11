@@ -11,7 +11,7 @@ export const site = {
     'Marketing estratégico com base em neuromarketing: conteúdo, landing pages, tráfego pago e marketing presencial para marcas que querem ser percebidas, lembradas e escolhidas.',
 
   /** WhatsApp só com dígitos, com DDI e DDD. Ex.: 5511999999999 */
-  whatsapp: '', // PREENCHER
+  whatsapp: '5511952175883', // +55 (11) 95217-5883
   whatsappMensagem: 'Olá, Paloma! Vim pelo site e quero conversar sobre o meu negócio.',
 
   /** E-mail que recebe o formulário (via FormSubmit). */

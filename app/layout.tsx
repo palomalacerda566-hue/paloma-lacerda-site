@@ -56,6 +56,7 @@ const jsonLd = {
   url: site.url,
   slogan: site.frase,
   areaServed: 'BR',
+  ...(site.whatsapp ? { telephone: '+55 11 95217-5883' } : {}),
   ...(site.instagram ? { sameAs: [site.instagram] } : {}),
 };
 
