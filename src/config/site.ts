@@ -15,7 +15,7 @@ export const site = {
   whatsappMensagem: 'Olá, Paloma! Vim pelo site e quero conversar sobre o meu negócio.',
 
   /** E-mail que recebe o formulário (via FormSubmit). */
-  emailFormulario: '', // PREENCHER
+  emailFormulario: 'palomalacerda566@gmail.com',
   /** Alternativa: chave do Web3Forms. Se preenchida, tem prioridade. */
   web3formsChave: '',
 
@@ -27,7 +27,7 @@ export const site = {
   cidade: '', // PREENCHER: cidade/UF do controlador
   /** Canal do encarregado (DPO). Pode ser a própria Paloma; precisa ser um e-mail que alguém lê. */
   encarregado: '', // PREENCHER: nome de quem responde pelos dados
-  emailPrivacidade: '', // PREENCHER
+  emailPrivacidade: 'palomalacerda566@gmail.com',
   /** Onde o site fica hospedado (ex.: Vercel, Netlify, Hostinger). Aparece na política. */
   hospedagem: '', // PREENCHER
   /** Quanto tempo os contatos sem contrato ficam guardados antes de serem apagados. */
