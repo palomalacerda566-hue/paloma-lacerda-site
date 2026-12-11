@@ -80,7 +80,7 @@ html.anima .revela.visivel { opacity: 1; transform: none; }
 /* ---------- 02 · A estátua ---------- */
 .sec--estatua { background: var(--rosa); color: var(--marinho); }
 .estatua { position: relative; width: min(100%, 440px); aspect-ratio: 386 / 414; justify-self: center; margin-bottom: 70px; }
-.estatua__quadro { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 30px 40px rgba(69, 1, 7, 0.18)); }
+.estatua__quadro { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .estatua__oculos { position: absolute; left: 47%; top: 62%; width: 58%; max-width: none; height: auto; z-index: 2; filter: drop-shadow(0 14px 18px rgba(40, 10, 20, 0.3)); }
 html:not(.anima) .estatua__quadro:not([data-quadro='0']), html:not(.anima) .estatua__oculos { display: none; }
 
@@ -91,7 +91,7 @@ html:not(.anima) .estatua__quadro:not([data-quadro='0']), html:not(.anima) .esta
 html:not(.anima) .mapa-rede__oculos { display: none; }
 .conceitos { position: absolute !important; inset: 0; z-index: 1; }
 .rede { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rede path { fill: none; stroke: var(--dourado); stroke-width: 1.3; vector-effect: non-scaling-stroke; opacity: 0.8; filter: drop-shadow(0 0 6px rgba(234, 160, 96, 0.7)); }
+.rede path { fill: none; stroke: var(--dourado); stroke-width: 1.3; vector-effect: non-scaling-stroke; opacity: 0.8; }
 .conceitos { list-style: none; margin: 0; padding: 0; }
 .conceito { position: absolute; transform: translate(-50%, -6px); display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
 .conceito__ponto { width: 12px; height: 12px; border-radius: 50%; background: var(--dourado); box-shadow: 0 0 0 5px rgba(234, 160, 96, 0.18), 0 0 22px var(--dourado); margin-bottom: 4px; }
@@ -163,7 +163,7 @@ html.sem-3d .sec__grade--solucoes { grid-template-columns: 1fr; }
 .foto { position: relative; height: clamp(220px, 34vh, 340px); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
 .foto__celular { width: clamp(220px, 34vh, 340px); height: 100%; }
 html.sem-3d .foto__celular { display: none; }
-.foto__obj { position: absolute; height: auto; filter: drop-shadow(0 18px 24px rgba(69, 1, 7, 0.18)); }
+.foto__obj { position: absolute; height: auto; }
 .foto__obj--megafone { left: 0; top: 18%; width: clamp(96px, 26%, 160px); animation: balanca 3.2s ease-in-out infinite; transform-origin: 70% 60%; }
 .foto__obj--coroa { right: 6%; top: 0; width: clamp(80px, 20%, 130px); animation: flutua 4s ease-in-out infinite; }
 .foto__obj--boca { right: 0; bottom: 4%; width: clamp(90px, 24%, 150px); animation: pulsa 2.4s ease-in-out infinite; }
@@ -174,7 +174,7 @@ html.sem-3d .foto__celular { display: none; }
 /* ---------- 07 · Contato ---------- */
 .contato__grade { display: flex; flex-wrap: wrap; gap: 56px 88px; align-items: flex-start; }
 .contato__texto { flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; }
-.form { flex: 1 1 520px; min-width: 0; background: rgba(255, 252, 248, 0.92); backdrop-filter: blur(10px); border: 1px solid #ebd3c8; border-radius: 26px; padding: clamp(26px, 3.4vw, 46px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; color: var(--marinho); box-shadow: 0 40px 80px rgba(69, 1, 7, 0.08); }
+.form { flex: 1 1 520px; min-width: 0; background: rgba(255, 252, 248, 0.97); border: 1px solid #ebd3c8; border-radius: 26px; padding: clamp(26px, 3.4vw, 46px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; color: var(--marinho); box-shadow: 0 40px 80px rgba(69, 1, 7, 0.08); }
 .form__campo { display: flex; flex-direction: column; gap: 8px; }
 .form__campo--inteiro { grid-column: 1 / -1; }
 .form label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vinho); }
@@ -209,7 +209,7 @@ html.anima .final__centro.visivel { transform: translate(-50%, -50%); }
 .final__frase em { color: var(--dourado); }
 
 /* ---------- Topo, rodapé, WhatsApp ---------- */
-.topo { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); color: var(--offwhite); background: rgba(8, 25, 45, 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(234, 160, 96, 0.14); }
+.topo { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); color: var(--offwhite); background: rgba(8, 25, 45, 0.96); border-bottom: 1px solid rgba(234, 160, 96, 0.14); }
 .topo__marca { font-size: 1.15rem; text-decoration: none; color: inherit; }
 .topo__marca span { color: var(--pink); }
 .topo__nav { display: flex; align-items: center; gap: 30px; }
@@ -297,7 +297,7 @@ html.movimento-reduzido .sec__grade--solucoes { grid-template-columns: 1fr; }
 .privacidade__data { font-size: 0.85rem; color: #4a5a6e; margin-top: -8px; }
 
 /* os óculos que caem pelas páginas: passam por cima dos fundos e por baixo de todo texto */
-.viajante { position: fixed; left: 0; top: 0; z-index: 1; width: 120px; max-width: none; height: auto; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform; filter: drop-shadow(0 16px 20px rgba(20, 5, 15, 0.35)); }
+.viajante { position: fixed; left: 0; top: 0; z-index: 1; width: 120px; max-width: none; height: auto; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform; }
 html:not(.anima) .viajante { display: none; }
 .sec__texto, .entrada__texto, .servicos, .servicos-dica, .etapas, .alem, .projetos, .contato__grade, .final, .conceitos { position: relative; z-index: 2; }
 .conceitos { position: absolute !important; }

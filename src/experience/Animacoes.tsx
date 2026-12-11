@@ -165,7 +165,7 @@ export default function Animacoes() {
         if (t < 0.5) return { x: P.x + (beira.x - P.x) * ida, y: yP + (beira.y + Math.sin(t * 14) * 10 - yP) * ida, w: P.w + (beira.w - P.w) * ida };
         return { x: beira.x + (Q.x - beira.x) * volta, y: beira.y + Math.sin(t * 14) * 10 + (yQ - beira.y - Math.sin(t * 14) * 10) * volta, w: beira.w + (Q.w - beira.w) * volta };
       };
-      if (mob && s > A.s && s < B.s) {
+      if (mob && s > A.s && s < B.s - 4) {
         const t = (s - A.s) / (B.s - A.s);
         const p = pelaLateral(A, B, t);
         chegou = 0;
@@ -177,7 +177,7 @@ export default function Animacoes() {
         ({ x, y, w } = A);
         giro = 0;
         chegou = 0;
-      } else if (s <= B.s) {
+      } else if (s < B.s - 4) {
         const t = (s - A.s) / (B.s - A.s);
         // no computador muda de coluna rápido, no vão entre as seções, para não cruzar textos
         const tx = mob ? t : gsap.utils.clamp(0, 1, (t - 0.45) / 0.2);
@@ -198,8 +198,13 @@ export default function Animacoes() {
       montarRota();
       ScrollTrigger.create({ start: 0, end: 'max', onUpdate: mover, onRefresh: () => (montarRota(), mover()) });
       // o giro contínuo no centro da rede depende do tempo, não só da rolagem
-      gsap.ticker.add(mover);
-      limpar.push(() => gsap.ticker.remove(mover));
+      const girar = () => {
+        if (!chegou || rota.length < 2) return;
+        const y = rota[1].y - window.scrollY;
+        if (y > -200 && y < window.innerHeight + 200) mover();
+      };
+      gsap.ticker.add(girar);
+      limpar.push(() => gsap.ticker.remove(girar));
       window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
       mover();
     }
@@ -225,7 +230,7 @@ export default function Animacoes() {
               }
               Object.assign(laptop.estado, { abertura: 0, brilho: 0, giro: -0.6, inclinacao: 0.22, y: -0.55, escala: 1.15, mergulho: 0, x: 0 });
               laptop.setConteudo({ tipo: 'marca' });
-              laptop.setVisivel(true);
+              laptop.setVisivel(!!cenaNotebook && cenaNotebook.getBoundingClientRect().top < window.innerHeight);
               const l = laptop;
               gsap.timeline({ scrollTrigger: { trigger: '.notebook', start: 'top 85%', end: 'center 50%', scrub: 0.6 } })
                 .to(l.estado, { abertura: 1, giro: -0.25, duration: 1, ease: 'none' })
@@ -259,10 +264,10 @@ export default function Animacoes() {
               );
             });
           }
-          laptop?.setVisivel(v);
         },
         '600px',
       );
+      aoVer(cenaNotebook, (v) => laptop?.setVisivel(v));
     }
 
     /* ---------- 06 · os vídeos tocam só enquanto estão na tela ---------- */
@@ -286,6 +291,7 @@ export default function Animacoes() {
     gsap.to('.foto__obj--boca', { y: -90, ease: 'none', scrollTrigger: { trigger: '.foto', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     gsap.to('.foto__obj--coroa', { y: -30, ease: 'none', scrollTrigger: { trigger: '.foto', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     let celular: Celular3D | null = null;
+    let fotoPronta = false;
     aoAparecer(document.querySelector('.foto'), () => {
       gsap.to(objetos, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.8)' });
       if (!temWebgl || !canvasCelular) return;
@@ -310,10 +316,15 @@ export default function Animacoes() {
           .to(c.estado, { flash: 0, duration: 0.6, ease: 'power2.out' })
           .to(flash, { autoAlpha: 0, duration: 0.7, ease: 'power2.out' }, '<')
           // vira e mostra a foto que acabou de tirar
-          .to(c.estado, { giro: 0.12, tela: 1, duration: 1.1, ease: 'power2.inOut' }, '-=0.3');
+          .to(c.estado, { giro: 0.12, tela: 1, duration: 1.1, ease: 'power2.inOut' }, '-=0.3')
+          .call(() => {
+            fotoPronta = true;
+            c.setVisivel(false);
+            c.render();
+          });
       });
     }, 0.2);
-    aoVer(cenaContato, (v) => celular?.setVisivel(v));
+    aoVer(document.querySelector('.foto'), (v) => celular?.setVisivel(v && !fotoPronta));
 
     /* ---------- 08 · o filme final toca uma vez ---------- */
     const cenaFinal = document.querySelector('[data-cena="final"]');
